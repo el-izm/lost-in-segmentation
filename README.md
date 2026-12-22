@@ -4,24 +4,24 @@ Code for the `Lost in Segmentation` system from the [Field Matters 2027 shared t
 
 ## Results
 
-Mean morpheme error rate (MER, lower is better) across languages and word-level macro segmentation F1 on the shared-task test sets and Nivkh:
+Unweighted language-mean morpheme error rate (MER, lower is better) and morpheme-level segmentation F1 on the shared-task test sets and Nivkh (team ranks exclude organizer `baseline` and `dummy` entries):
 
 | Split | Languages | Stage 1 (neural) | Stage 2 (LLM) | Glossing MER | Seg. F1 |
 |---|---|---|---|---|---|
-| Track 1 (`existing_set`) | Gitxsan, Lezgian, Natügu, Nyangbo, Hokkaido Ainu | `21S / 5R / 12G` (base: `9S / 3R / 6G`) | Strict consensus ($\tau=0.3$; Nyangbo skipped) | `22.70%` (4/9) | `85.39%` (1/9) |
-| Track 2 (`new_set`) | Japhug, Tsou, Amis, Even, Mukri Kurdish | `9S / 3R=G` (+3 PolyGloss relatives) | Strict on Japhug ($\tau=0.75$); pairwise judge on 4 small languages ($\tau=0.85$) | `26.52%` (3/9) | `86.25%` (1/9) |
-| Track 3 (`surprise`) | Sakha, Shughni | None ($2$ dev rows) | Full-sentence prompting + pairwise judge | `29.40%` (1/9) | `79.64%` |
-| Nivkh (held-out test) | Nivkh ($123$ sentences) | `9S / 3R / 6G` + `R2g` (`37.30%` MER) | Kimi-K3.1-Pro ($\tau=0.5$): `34.10%` (`33.67%` pairwise) | `-3.20` pp vs. Stage 1 | -- |
+| Track 1 (`existing_set`) | Gitxsan, Lezgian, Natügu, Nyangbo, Hokkaido Ainu | `21S / 5R / 12G` (`21.85%`; base `9S / 3R / 6G`: `22.11%`) | Strict consensus (τ = 0.3; Nyangbo skipped) | `20.48%` (4/12) | `85.39%` (2/5; baseline `85.66%`) |
+| Track 2 (`new_set`) | Japhug, Tsou, Amis, Even, Mukri Kurdish | `9S / 3R=G` (+3 PolyGloss relatives; `57.74%`) | Pairwise judge (Japhug τ = 0.5; 4 small languages τ = 0.85) | `37.22%` (3/13) | `86.86%` (1/5) |
+| Track 3 (`surprise`) | Sakha, Shughni | None (2 dev rows) | Full-sentence prompting + notes + pairwise judge | `38.6%` (1/9) | `78.75%` (1/3) |
+| Nivkh (held-out test) | Nivkh (123 sentences) | `9S / 3R / 6G` + `R2g` (`37.3%` MER) | Kimi-K3.1-Pro (τ = 0.5): `34.1%` (strict `33.92%`, pairwise `33.67%`) | `-3.2` pp vs. Stage 1 | -- |
 
 ## Pipeline
 
 1. **Stage 1 (`src/encoders.py`, `src/models.py`, `src/jackknife.py`, `src/backbone.py`, `src/rules.py`):**
    - Character-level segmenters (`S`): sentence character convolutions + BiLSTM + self-attention with three boundary heads (`conv-d4` linear, `conv-caps` 3-iteration capsules, `conv-caps-r5` 5-iteration capsules).
-   - Glossers (`R`, `G`): sentence character BiLSTM + morpheme mean pooling + 2-layer intra-word Transformer. Clean glossers (`R`) rerank up to $2^4=16$ candidate segmentations where segmenters disagree; 5-fold jackknife glossers (`G`) trained on predicted boundaries produce the final gloss probabilities.
-   - Four lexical rules: unambiguous training morphemes (`unamb`), translation lemma copy (`C1` at $c(m) < 0.3$, plus optional batch shared-lemma vote `R2g`), numeric digits (`digits`), and translation-filtered dictionary lookup (`R5`).
+   - Glossers (`R`, `G`): sentence character BiLSTM + morpheme mean pooling + 2-layer intra-word Transformer. Clean glossers (`R`) rerank up to 16 ($2^4$) candidate segmentations where segmenters disagree; 5-fold jackknife glossers (`G`) trained on predicted boundaries produce the final gloss probabilities.
+   - Four lexical rules: unambiguous training morphemes (`unamb`), translation lemma copy (`C1` at confidence < 0.3, plus optional batch shared-lemma vote `R2g`), numeric digits (`digits`), and translation-filtered dictionary lookup (`R5`).
 2. **Stage 2 (`src/llm_regloss.py`, `src/llm_combine.py`, `src/evidence.py`):**
-   - Words with $\min_{m\in w} c(m) < \tau$ are marked with `??` in a JSON prompt containing $k=8$ retrieved examples, corpus grammatical tags, dictionary or FST hints, and short grammar notes (`notes/`).
-   - Validated outputs from `DeepSeek-V4-Pro` and `Kimi-K3.1-Pro` are combined either by exact word agreement (`--mode strict`, used when Stage 1 MER $\le 30\%$) or by an A/B judge prompt with alternating option order (`--mode pairwise`, used when Stage 1 MER $> 35\%$).
+   - Words with minimum morpheme confidence < τ are marked with `??` in a JSON prompt containing k = 8 retrieved examples, corpus grammatical tags, dictionary or FST hints, and short grammar notes (`notes/`).
+   - Validated outputs from `DeepSeek-V4-Pro` and `Kimi-K3.1-Pro` are combined either by exact word agreement (`--mode strict`, favored on validation splits with strong backbones) or by an A/B judge prompt with alternating option order (`--mode pairwise`, used across Track 2 to keep one unified track rule and on Track 3).
 
 ## Files
 
