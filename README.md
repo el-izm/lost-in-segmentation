@@ -2,6 +2,8 @@
 
 Code for the `Lost in Segmentation` system from the [Field Matters 2027 shared task on automatic interlinear glossing](https://github.com/field-matters/ST2027) (Tracks 1–3) and an external held-out Nivkh split.
 
+Authors: Eleonora Izmailova ([@el-izm](https://github.com/el-izm)) and Daria Savina ([@lunadunkel](https://github.com/lunadunkel)).
+
 ## Results
 
 Unweighted language-mean morpheme error rate (MER, lower is better) and morpheme-level segmentation F1 on the shared-task test sets and Nivkh (team ranks exclude organizer `baseline` and `dummy` entries):

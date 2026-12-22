@@ -23,7 +23,7 @@ tags:
 
 # Lost in Segmentation — Model Weights
 
-Segmenter (`S`) and glosser (`R`, `G`) weights in `safetensors` format for the `Lost in Segmentation` system (Field Matters 2027 shared task on interlinear glossing, plus Nivkh).
+Segmenter (`S`) and glosser (`R`, `G`) weights in `safetensors` format for the `Lost in Segmentation` system (Field Matters 2027 shared task on interlinear glossing, plus Nivkh), by Eleonora Izmailova ([@el-izm](https://github.com/el-izm)) and Daria Savina ([@lunadunkel](https://github.com/lunadunkel)).
 
 Each checkpoint consists of `<model>.safetensors`, `<model>.config.json`, and `<model>.vocab.json` (optimizer states, fold segmenters, and unused translation embeddings removed; checked against the original `.ckpt` files with `max_abs_diff < 1e-6`).
 
