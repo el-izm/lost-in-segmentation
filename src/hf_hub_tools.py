@@ -29,10 +29,10 @@ Each checkpoint consists of `<model>.safetensors`, `<model>.config.json`, and `<
 
 ## Contents
 
-- `track1/` — Track 1 (`existing_set`): `st_Gitksan`, `st_Lezgi`, `st_Natugu`, `st_Nyangbo`, `st_Ainu` (`21` segmenters, `5` clean rerankers, `12` jackknife glossers per language; seeds `{42, 1, 2}` and `{jk, jk2}` give the smaller `9S/3R/6G` ensemble).
-- `track2/` — Track 2 (`new_set`): `st_Amis`, `st_Even`, `st_Japhug`, `st_Mukri`, `st_Tsou` (`9` segmenters and `3` clean glossers per language).
-- `nivkh/` — Nivkh held-out benchmark (`9` segmenters, `3` clean rerankers, `6` jackknife glossers).
-- `manifest.json` — list of checkpoints, parameter counts, and file sizes.
+- `track1/` — Track 1 (`existing_set`): `st_Gitksan`, `st_Lezgi`, `st_Natugu`, `st_Nyangbo`, `st_Ainu` (`21` segmenters, `5` clean rerankers, `12` jackknife glossers per language; seeds `{42, 1, 2}` and `{jk, jk2}` give the smaller `9S/3R/6G` ensemble), plus `st_multi` pretrained glossers.
+- `track2/` — Track 2 (`new_set`): `st_Amis`, `st_Even`, `st_Japhug`, `st_Mukri`, `st_Tsou` (`9` segmenters and `3` clean glossers per language), plus `st_multi` pretrained glossers.
+- `nivkh/` — Nivkh held-out split (`9` segmenters, `3` clean rerankers, `6` jackknife glossers).
+- `manifest.json` — list of `288` checkpoints, parameter counts, and file sizes (`1.26` GB total).
 
 ## Usage
 
@@ -163,7 +163,7 @@ def cmd_export(a: argparse.Namespace) -> None:
 	with open(os.path.join(a.out, 'manifest.json'), 'w', encoding='utf-8') as f:
 		json.dump({'count': len(records), 'raw_bytes': raw_tot, 'safe_bytes': safe_tot, 'models': records}, f, indent=1)
 	with open(os.path.join(a.out, 'README.md'), 'w', encoding='utf-8') as f:
-		f.write(MODEL_CARD_TEMPLATE.format(repo_id=a.repo_id))
+		f.write(MODEL_CARD_TEMPLATE.replace('{repo_id}', a.repo_id))
 	print(f'wrote manifest.json and README.md -> {a.out}')
 
 	if not a.skip_verify:
@@ -212,9 +212,9 @@ def cmd_upload(a: argparse.Namespace) -> None:
 	api = HfApi()
 	api.create_repo(repo_id=a.repo_id, repo_type='model', private=a.private, exist_ok=True)
 	readme_p = os.path.join(a.dir, 'README.md')
-	if not os.path.exists(readme_p):
+	if not os.path.exists(readme_p) or os.path.getsize(readme_p) == 0:
 		with open(readme_p, 'w', encoding='utf-8') as f:
-			f.write(MODEL_CARD_TEMPLATE.format(repo_id=a.repo_id))
+			f.write(MODEL_CARD_TEMPLATE.replace('{repo_id}', a.repo_id))
 	if hasattr(api, 'upload_large_folder') and not a.single_commit:
 		api.upload_large_folder(repo_id=a.repo_id, repo_type='model', folder_path=a.dir)
 	else:

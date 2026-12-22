@@ -424,6 +424,10 @@ class TestPurePipeline(unittest.TestCase):
 			self.assertFalse(any('f0_seg' in r or 'f4_seg' in r for r in rels_all))
 			self.assertIn('track1/st_Gitksan/tagger_multi-jk-ft_s42', rels_all)
 			self.assertIn('nivkh/tagger_bilstm-jk_s42', rels_all)
+			from src.hf_hub_tools import MODEL_CARD_TEMPLATE
+			card = MODEL_CARD_TEMPLATE.replace('{repo_id}', 'el-izm/lost-in-segmentation-models')
+			self.assertIn('el-izm/lost-in-segmentation-models', card)
+			self.assertNotIn('{repo_id}', card)
 
 
 @unittest.skipUnless(HAS_TORCH, 'torch and safetensors required for neural model tests')
