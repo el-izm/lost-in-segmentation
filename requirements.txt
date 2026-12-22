@@ -1,0 +1,8 @@
+torch>=2.2.0
+pytorch-lightning>=2.2.0
+safetensors>=0.4.2
+huggingface_hub>=0.25.0
+glossing>=0.1.0
+simplemma>=1.0.0
+openai>=1.30.0
+# optional: datasets>=2.18.0 (Track 2/3 PolyGloss data prep), yakutmorph>=0.1.0 (Track 3 Sakha FST hints)

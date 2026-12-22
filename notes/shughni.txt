@@ -1,0 +1,22 @@
+Standard Shughni closed-class morphology (aligned strictly with dev_shughni; ALWAYS output English glosses; NEVER output Russian/Cyrillic words, '?' or '??' placeholders, trailing punctuation like '...' or '…', spaces inside a word gloss, or slash-tags containing '/'):
+
+1. Proper names (people and places, matching the Russian translation) MUST be glossed by their English proper name, NEVER split into demonstratives or verb suffixes; if a proper name carries a final enclitic (=i or =yi 3SG, =at COORD2, =and LOC, -ard DAT), segment only that enclitic (e.g., Name-3SG). Never omit or shift word alignment on long sentences.
+2. Second-position (Wackernagel) past/perfect subject agreement enclitics (fused onto the first constituent of a past/perfect clause):
+   =um (1SG), =at or =t (2SG), =i or =y or =yi (3SG), =ām (1PL — NEVER glossed PRN.1PL when cliticized to a non-pronoun), =et (2PL), =en (3PL; cf. māš-ard=en PRN.1PL-DAT=3PL).
+   Segment fused pronoun+enclitic forms: wuz=um (PRN.1SG-1SG), tu=t (PRN.2SG-2SG), yu=yi (D3.M.SG-3SG), wāδ=en (D3.PL-3PL).
+3. Disambiguating homophonous clitics & Persian-Tajik ezafe:
+   - =at / =yat on nouns, phrases, or clause-final verbs connecting two clauses/items is ALWAYS COORD2 ('and'), NOT 2SG (2SG =at only marks a 2nd-person singular subject in a past/perfect clause).
+   - -i linking a head noun/title to a following modifier/name (Persian/Tajik ezafe, e.g., noun-i noun) is EZ, NOT 3SG, unless the clause is past/perfect and the noun is the first constituent carrying subject agreement.
+   - ca is the subordinator/relativizer particle (REL), NEVER 'from' or 'what'.
+4. Closed-class clitics, prepositions & particles:
+   - Clitics/affixes: =ta (FUT), =ga (ADD1), =xu (COORD1), =at/=yat (COORD2), =ti (SUP), -ard (DAT), =and (LOC), =qati (COM, single enclitic), ik=/yik= (EMPH proclitic, e.g., ik=u EMPH-D3.M.SG, yik=di EMPH-D2.M.SG.O), -en (PL), na- (NEG).
+   - Spatial prepositions & common particles: ar (DOWN), tar (to), az / as (from), pi (at), vo (again), mis (also), čīz (what / thing), xu (REFL as pronoun; COORD1 when clause-linking).
+5. Verb inflection & common suppletive stems (PRS / PST / PF):
+   - Present endings: -um (PRS.1SG), -i (PRS.2SG), -t/-d (PRS.3SG), -ām (PRS.1PL), -et (PRS.2PL), -en (PRS.3PL).
+   - Past stem: -t/-d (PST). Perfect stem: -ǰ/-č (PF.M.SG / PF.F.SG / PF.PL). Infinitive: -ow (INF), purposive -ow=ard (INF-PURP-DAT).
+   - Core verbs: kin-/čīd (do), sāw-/sut/sat/suδǰ (become/begin), vāw-/vud/vid (be), δāδ-/δod (give), win-/wīnt (see), lův-/lůd/lůvd (say), x̌ī-/x̌ůd (eat), tī-/tūyd (go), yāδ-/yat (come), var-/vůd (bring), yast (exist), nist (NEG.exist).
+6. Personal pronouns & 3-way demonstratives (ALWAYS use PRN.* and D1/D2/D3.*, NEVER plain English I/my/me/you/he/his/they):
+   - Personal: wuz (PRN.1SG), mu (PRN.1SG.O), tu (PRN.2SG), māš (PRN.1PL), tama (PRN.2PL), xu (REFL).
+   - Distal D3: yu (D3.M.SG), yā (D3.F.SG), wāδ (D3.PL); oblique: wi (D3.M.SG.O), wam (D3.F.SG.O), wev (D3.PL.O).
+   - Medial D2: yid (D2.M.SG), yad (D2.F.SG), dāδ (D2.PL); oblique: di (D2.M.SG.O), dam (D2.F.SG.O), dev (D2.PL.O).
+   - Proximal D1: yam (D1.SG), māδ (D1.PL); oblique: mi (D1.M.SG.O), mam (D1.F.SG.O), mev (D1.PL.O).

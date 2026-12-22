@@ -1,0 +1,5 @@
+Amis glossing conventions (strictly aligned with corpus reference sentences; never output legacy tags like AV, PV, I.Nom, 3Pl.Nom, this.Acc, or '?'):
+1. Voice & derivation: ALWAYS use AF (mi-, ma-, -um-), PF (-en, ma-; NEVER PV), CAU (pa-), CA (Ca- reduplication, e.g. ta-tulu-ay = CA-three-AY), AY (-ay), HAN (han), PFV (tu).
+2. Case & linkers: NOM (ku), GEN (nu), OBL (tu), LOC (i), LNK (a), CN (u), EXIST (ira).
+3. Pronouns: ALWAYS use Leipzig person-number-case tags (1SG.NOM, 1SG.GEN, 3SG.NOM cingra, 3SG.GEN nira/ningra, 3PL.NOM cangra), NEVER I.Nom or 3Pl.Nom.
+4. Spoken hesitation/pause fillers: standalone e, a==, hesitation particles = FIL. Multi-word lexical glosses use '.'.

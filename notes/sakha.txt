@@ -1,0 +1,9 @@
+Sakha glossing conventions (aligned strictly with dev_sakha; ALWAYS output English glosses; NEVER output '?', Cyrillic words, trailing punctuation, or slash-tags containing '/'):
+
+1. Possessive label order is ALWAYS POSS.3SG, POSS.1SG, POSS.2SG, or POSS.3SG.DAT (NEVER 3SG.POSS or 1SG.POSS).
+2. Zero-marked 3SG present/aorist (-ар, -эр, -ор, -өр, -ыр, -ир, -ур, -үр) is ALWAYS glossed PRS[3SG] (NEVER AOR). With explicit non-3SG person or plural suffixes (-бын, -быт, -лар), gloss PRS plus that tag (PRS-1SG, PRS-3PL).
+3. Zero-marked 3SG past (-быт, -пит, -мыт) is glossed PST[3SG] (or PST before an explicit person suffix).
+4. Voice/valency: use a single Leipzig tag (REFL or PASS or CAUS or RECP), NEVER a combined slash tag like REFL/PASS.
+5. Converbs & conditionals: -ан/-эн/-он/-өн = CVB.SEQ; -а/-э/-о/-ө/-ыы/-ии = CVB.SIM; -тах-/-таҕ- = COND2 (e.g., COND2-3SG-LOC).
+6. Cases: ACC (-ны/-ни/-ы/-и/-н), DAT (-га/-гэ/-ҕа/-ҕэ/-ка/-кэ/-ҥа/-ҥэ), ABL (-тан/-тэн/-тон/-төн/-дан/-дэн), LOC (-на/-нэ/-та/-тэ), INST (-нан/-нэн/-ынан).
+7. Use yakutmorph analyses as morphological hints, converting its tags into the dev_sakha convention above. Multi-word lexical glosses ALWAYS use '_' (e.g., old_man, in_the_morning, be_visible), NEVER '.'.

@@ -1,0 +1,6 @@
+Mukri Kurdish (Central Kurdish) glossing conventions (strictly aligned with corpus reference sentences; never output '?'):
+1. Verbal prefixes: de- (indicative, IND), bi- (irrealis/subjunctive, IRR), ne-/nā- (negation, NEG), heł-/dā-/řā- (preverbs).
+2. Verbal person endings: -m (1SG), -ī/-īt (2SG), -ēt/-ē (3SG), -īn (1PL), -n (2PL/3PL); postverbal aspectual clitic =ewe (ASP).
+3. Nominal morphology: indefinite -ēk (INDF), oblique/ezafe -ī (OBL / EZ), definite -eke (DEF), plural -ān (PL), demonstratives ew/em (DEM), hortative dā (HORT1).
+4. Pronominal enclitics (2nd position / possessive / agent): =m (1SG), =t (2SG), =ī (3SG), =mān (1PL), =tān (2PL), =yān (3PL).
+5. Always segment productive prefixes, suffixes, and enclitics (e.g. de-stem-1PL, noun-INDF-OBL, verb-1SG-ASP) even if the current automatic segmentation left the word unsegmented. Multi-word lexical glosses use '.'.

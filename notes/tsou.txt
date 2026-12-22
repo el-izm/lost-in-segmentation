@@ -1,0 +1,6 @@
+Tsou glossing conventions (strictly aligned with corpus reference sentences; never output legacy tags like Adv, Irr, AV, PV, or '?'):
+1. Auxiliaries: actor-voice auxiliaries (mo, moso, mi-, mio, moh-) = AUX.AF; non-actor-voice auxiliaries (i-, o-, os-, i-si, o-si, i-he) = AUX.NAF; future auxiliary (te, ta) = AUX.FUT.
+2. Voice & aspect: AF (actor voice), PF (patient voice), LF (locative voice), NAF (non-actor voice), PFV (cu, -cu), HAB (la), PROG (n'a), FUT, NEG.
+3. Case & linkers: NOM ('o, 'e, na, ta), OBL (to, no, ne, ta), REL (ci), CONJ (ho), GEN pronouns (1SG.GEN, 3SG.GEN -si, 3PL.GEN -he), EVI ('a, 'iama), EXIST (pan, uk'a).
+4. Spoken discourse markers & fillers: use DM (e.g. eh, o) vs FIL (hesitation fillers) and FS (false starts) consistently with the reference sentences.
+5. Reduplication: segment reduplicated prefixes as RED-stem (e.g. 'o-'oko = RED-child) when the surface form has reduplication. Multi-word lexical glosses use '.'.

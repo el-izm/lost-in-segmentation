@@ -1,0 +1,6 @@
+Even (Bystra / Tungusic) glossing conventions (strictly aligned with corpus reference sentences; never output 3SG.POSS, AOR, or '?'):
+1. Possessive label order is ALWAYS POSS.3SG, POSS.1SG, POSS.2SG (NEVER 3SG.POSS).
+2. Tense & aspect: non-future -tə-/-te-/-də-/-de-/-rə- = NFUT (NEVER AOR); past -ri-/-li- = PST; progressive -d- = PROG; habitual -wet- = HAB; inchoative -l- = INCH.
+3. Person-number suffixes on verbs: -m (1SG), -nri (2SG), -n (3SG), -wun (1PL.EXCL, NEVER PST[3SG]), -t (1PL.INCL), -sən (2PL), -tən (3PL).
+4. Cases & converbs: ACC (-w/-bə/-u), DAT (-du), ALL (-tki/-ʃki), LOC (-la), ABL (-duk), INST (-t͡ɕ), PL (-l/-r); converbs CVB.TERM (-ken), CVB.NEG.MOD (-ŋe).
+5. Always segment productive inflectional affixes when the surface form is inflected, even if the current automatic segmentation left the word unsegmented. Multi-word lexical glosses use '.'.

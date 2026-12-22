@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+exp/
+chat_out/
+data_*/
+hf_models/
+*.ckpt
+*.safetensors
+.env
