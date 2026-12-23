@@ -15,6 +15,8 @@ Unweighted language-mean morpheme error rate (MER, lower is better) and morpheme
 | Track 3 (`surprise`) | Sakha, Shughni | None (2 dev rows) | Full-sentence prompting + notes + pairwise judge | `38.6%` (1/9) | `78.75%` (1/3) |
 | Nivkh (held-out test) | Nivkh (123 sentences) | `9S / 3R / 6G` + `R2g` (`37.3%` MER) | Kimi-K3.1-Pro (τ = 0.5): `34.1%` (strict `33.92%`, pairwise `33.67%`) | `-3.2` pp vs. Stage 1 | -- |
 
+Organizer `baseline` (pretrained [PolyGloss](https://aclanthology.org/2026.acl-long.1657/), Ginn et al., 2026; `fieldmatters` reference entries `1081679` and `1081685` in [`results.md`](https://github.com/field-matters/ST2027/blob/main/results.md)): Track 1 `28.75%` MER / `85.66%` Seg. F1; Track 2 `68.33%` MER / `71.52%` Seg. F1 (no organizer baseline on Track 3).
+
 ## Pipeline
 
 1. **Stage 1 (`src/encoders.py`, `src/models.py`, `src/jackknife.py`, `src/backbone.py`, `src/rules.py`):**
