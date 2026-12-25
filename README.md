@@ -27,6 +27,28 @@ Organizer `baseline` (pretrained [PolyGloss](https://aclanthology.org/2026.acl-l
    - Words with minimum morpheme confidence < τ are marked with `??` in a JSON prompt containing k = 8 retrieved examples, corpus grammatical tags, dictionary or FST hints, and short grammar notes (`notes/`).
    - Validated outputs from `DeepSeek-V4-Pro` and `Kimi-K3.1-Pro` are combined either by exact word agreement (`--mode strict`, favored on validation splits with strong backbones) or by an A/B judge prompt with alternating option order (`--mode pairwise`, used across Track 2 to keep one unified track rule and on Track 3).
 
+## Grounding Sources and Prompt Formats
+
+All external resources are non-glossed lexicons, published grammars, standalone rule-based transducers, or leak-filtered `GlossLM` / `PolyGloss` splits (`0` exact or Jaccard ≥ 0.8 dev/test overlaps). Corpus-derived tools with potential test overlap (NTU Formosan glossed stories, Even phrasebook sentences, Gitxsan text-derived inflection tables, and corpus-backed Shughni analyzers) were excluded.
+
+1. **Retrieved IGT examples and tag inventory (`src/llm_regloss.py`):**
+   - *Sources:* deduplicated [GlossLM](https://huggingface.co/datasets/lecslab/glosslm-corpus) and [PolyGloss](https://huggingface.co/datasets/lecslab/polygloss-corpus) pools, target-corpus dev rows (`--ref`, `2–18` rows on small Track 2–3 splits), and the held-out Nivkh `Train+Dev` pool (`1,123` rows).
+   - *Prompt format:* up to `90` uppercase grammatical tags with their `3` most frequent surface forms (`TAG: form1, form2, form3`), followed by `--ref` rows and `k = 8` retrieved sentences (`[i] text: ... / segmented: ... / glosses: ... / translation: ...`, ranked by asked-word match + word overlap + `2 ×` character-3-gram Jaccard).
+2. **Closed-class grammar notes (`notes/*.txt`, `5–22` lines per language):**
+   - *Sources:* compiled offline from published grammatical descriptions — Tsou (Zeitoun, 2005), Amis (Wu, 2006), Even (Malchukov, 1995), Mukri Kurdish (Öpengin, 2016), Sakha (Stachowski & Menz, 1998), and Shughni (Edelman & Dodykhudoeva, 2009) — and aligned to official dev tag conventions (unused on Track 1, Japhug, and Nivkh).
+   - *Prompt format:* plain-text paradigm summaries under `Grammar notes:` covering closed-class affixes, clitic placement, and homophonous markers (e.g., Shughni ezafe `-i` `EZ` vs. past enclitic `=i` `3SG`).
+3. **Unglossed dictionaries (`src/rules.py`, `src/evidence.py dict-extract`):**
+   - *Sources:*
+     - **Gitxsan (Track 1, Stage 1 `R5` rule only):** flat `fst/dict.csv` stem list from [`caforbes/git_fst`](https://github.com/caforbes/git_fst) (Forbes et al., 2021; `1,422` stem–definition entries, CC BY-NC 4.0; the FST transducer itself is not run). Applied only to unseen segmented stems whose definition matches an English translation lemma.
+     - **Amis (Track 2):** Fey (1986) dictionary via [`miaoski/amis-data`](https://github.com/miaoski/amis-data) (`9,793` English / `9,885` Chinese lines, CC BY-NC 3.0).
+     - **Tsou (Track 2):** [ABVD](https://github.com/lexibank/abvd) lists `138` and `824` (Greenhill et al., 2008; `437` forms, CC BY 4.0) and [FormosanBank ILRDF](https://github.com/FormosanBank/FormosanBank) dictionary (`5,768` headwords translated `zh -> en`, CC BY-NC 4.0).
+     - **Even (Track 2):** [EvenVLM](https://huggingface.co/datasets/DaniilMako/even-russian-corpus) lexicon (Makovetskii & Bondarenko, 2026; `368` matched headwords translated `ru -> en`, CC BY-NC 4.0; Stage 1 `R5` and Stage 2 prompts).
+     - **Mukri Kurdish (Track 2):** [Apertium `ckb-eng`](https://github.com/apertium/apertium-ckb-eng) lexicon (Forcada et al., 2011; `1,480` Arabic-to-Latin transliterated keys, GPL-3.0; Stage 1 `R5` and Stage 2 prompts).
+   - *JSONL & prompt format:* `ev_<lang>.jsonl` stores per-row word arrays `{"id": "...", "words": [[...], ...]}` with up to `3` exact hits (`headword = gloss`) or `2` longest-prefix (`≥ 3` chars, `(prefix stem-) headword = gloss`) / root hits; Chinese and Russian definitions are translated offline into `1–3` lowercase English base words (`src.evidence translate`, `4` invented shots, zero shared-task text). Up to `4` entries per word appear under `Dictionary / analyser evidence for words of the sentence (may be incomplete or wrong):` as `- <word>: <hint1> | <hint2>`.
+4. **Standalone morphological FST (`yakutmorph`, Track 3 Sakha only; `src/evidence.py sakha-fst`):**
+   - *Source:* [`nicolascortegoso/yakutmorph`](https://github.com/nicolascortegoso/yakutmorph) (GPL-3.0), a rule-based Cyrillic Sakha transducer + disambiguator shipping no IGT glosses (bundled grammar-book sentences have max word Jaccard `0.4` against Sakha dev/test, `0` near-duplicates; bridges the script mismatch with PolyGloss's Latin-script Sakha pool, while Shughni uses no external analyzer or lexicon).
+   - *JSONL & prompt format:* up to `3` raw transducer analyses per word written to `ev_sakha.jsonl` and rendered in the same `- <word>: ...` block as `<morph1> + <morph2> + ... (<fst>)`, where the lemma stays in **untranslated Cyrillic Sakha** and tags follow `yakutmorph`'s internal inventory (`CONV#1`, `PART_PRES`, `POSS.3SG.ACC`) rather than target Leipzig labels (`CVB.SEQ`, `PRS[3SG]`, `POSS.3SG-ACC`).
+
 ## Files
 
 ```text
